@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate.e - UK Spoken English Coach for Bangladeshis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc; /* slate-50 */
+            --bg-card: #ffffff;
+            --text-primary: #1e293b; /* slate-800 */
+            --text-secondary: #475569; /* slate-600 */
+            --border-color: #e2e8f0; /* slate-200 */
+            --primary-color: #4f46e5; /* Indigo 600 */
+            --primary-hover: #4338ca; /* Indigo 700 */
+            --primary-light: #e0e7ff; /* Indigo 100 */
+            --hero-gradient-start: #e0e7ff;
+            --hero-gradient-end: #c7d2fe;
+        }
+
+        html.dark {
+            --bg-primary: #0f172a; /* slate-900 */
+            --bg-secondary: #1e293b; /* slate-800 */
+            --bg-card: #1e293b; /* slate-800 */
+            --text-primary: #f1f5f9; /* slate-100 */
+            --text-secondary: #94a3b8; /* slate-400 */
+            --border-color: #334155; /* slate-700 */
+            --primary-light: #3730a3; /* Indigo 800 */
+            --hero-gradient-start: #1e293b;
+            --hero-gradient-end: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--hero-gradient-start) 0%, var(--hero-gradient-end) 100%);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        html.dark .card-hover:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* 3D Cube */
+        .scene {
+            width: 200px;
+            height: 200px;
+            perspective: 600px;
+        }
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease-out; /* Smooth transition for interaction */
+            transform: rotateX(-15deg) rotateY(15deg); /* Initial resting position */
+        }
+        .cube__face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 1px solid var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem; /* Increased for visibility */
+            color: var(--primary-color);
+            /* text-shadow: 0 0 10px rgba(79, 70, 229, 0.4); -- Removed for new effect */
+        }
+        .cube__face--front  { transform: rotateY(  0deg) translateZ(100px); }
+        .cube__face--right  { transform: rotateY( 90deg) translateZ(100px); }
+        .cube__face--back   { transform: rotateY(180deg) translateZ(100px); }
+        .cube__face--left   { transform: rotateY(-90deg) translateZ(100px); }
+        .cube__face--top    { transform: rotateX( 90deg) translateZ(100px); }
+        .cube__face--bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        /* Animations */
+        @keyframes fadeInHeroText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title, .hero-subtitle, .hero-button {
+             animation: fadeInHeroText 0.8s ease-out forwards;
+             opacity: 0;
+        }
+        .hero-title { animation-delay: 0.2s; }
+        .hero-subtitle { animation-delay: 0.4s; }
+        .hero-button { animation-delay: 0.6s; }
+
+        .scroll-animate {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transform: translateY(30px);
+        }
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Icon Visibility */
+        .lucide {
+             stroke-width: 2.25; /* Default is 2, a slight increase for visibility */
+             transition: all 0.2s ease-in-out;
+        }
+
+        a:hover > .lucide, button:hover > .lucide {
+            stroke: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body class="">
+
+    <!-- Header -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold" style="color: var(--primary-color);">Elevate.e</h1>
+            <nav class="hidden md:flex space-x-8 items-center text-lg">
+                <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">About</a>
+                <a href="#how-it-works" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">How it Works</a>
+                <a href="#courses" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">Courses</a>
+                <a href="#testimonials" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">Testimonials</a>
+                <a href="#faq" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">FAQ</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                 <a href="#contact" class="hidden md:inline-block bg-indigo-600 text-white font-semibold px-6 py-2 rounded-lg cta-button" style="background-color: var(--primary-color);">Enroll Now</a>
+                <button id="mobile-menu-btn" class="md:hidden text-indigo-600">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 py-4">
+            <a href="#about" class="block text-center py-2 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-800">About</a>
+            <a href="#how-it-works" class="block text-center py-2 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-800">How it Works</a>
+            <a href="#courses" class="block text-center py-2 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-800">Courses</a>
+            <a href="#testimonials" class="block text-center py-2 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-800">Testimonials</a>
+            <a href="#faq" class="block text-center py-2 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-800">FAQ</a>
+            <div class="mt-4 text-center">
+                <a href="#contact" class="inline-block bg-indigo-600 text-white font-semibold px-6 py-3 rounded-lg cta-button" style="background-color: var(--primary-color);">Enroll Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero-section" class="hero-bg py-24 md:py-32 overflow-hidden">
+            <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-4xl md:text-6xl font-bold leading-tight hero-title">Speak English Confidently in Real Life</h2>
+                    <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 hero-subtitle">A UK-based coaching program designed exclusively for Bangladeshis who want to communicate with clarity and confidence.</p>
+                    <div class="mt-12 hero-button">
+                        <a href="#courses" class="bg-indigo-600 text-white font-bold py-4 px-10 rounded-lg text-lg cta-button" style="background-color: var(--primary-color);">Explore Our Courses</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center items-center mt-12 lg:mt-0">
+                    <div class="scene">
+                        <div id="interactive-cube" class="cube">
+                            <div class="cube__face cube__face--front"><i data-lucide="message-circle"></i></div>
+                            <div class="cube__face cube__face--back"><i data-lucide="globe"></i></div>
+                            <div class="cube__face cube__face--right"><i data-lucide="user-check"></i></div>
+                            <div class="cube__face cube__face--left"><i data-lucide="award"></i></div>
+                            <div class="cube__face cube__face--top"><i data-lucide="trending-up"></i></div>
+                            <div class="cube__face cube__face--bottom"><i data-lucide="target"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24" style="background-color: var(--bg-primary);">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-16 scroll-animate">
+                    <div class="md:w-1/2">
+                        <img src="https://placehold.co/600x600/c7d2fe/1e293b?text=Coach+Sarah" alt="English Coach Sarah Chowdhury" class="rounded-xl shadow-2xl w-full max-w-md mx-auto">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-4xl font-bold">Hi, I'm Sarah Chowdhury</h3>
+                        <p class="text-xl text-indigo-600 dark:text-indigo-400 font-semibold mt-2">Your UK-Based Spoken English Coach</p>
+                        <p class="mt-6 leading-relaxed">As someone with deep roots in Bangladesh and now living and working in the UK, I understand the unique challenges you face. It's not just about grammar; it's about the confidence to speak naturally in everyday situations, from ordering a coffee to leading a business meeting.</p>
+                        <p class="mt-4 leading-relaxed">My coaching method focuses on practical, real-world English. We'll work together to improve your pronunciation, expand your vocabulary for daily life, and most importantly, build the self-belief you need to express yourself freely. Let's start this journey together!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-24" style="background-color: var(--bg-secondary);">
+             <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">Your Path to Fluency</h3>
+                    <p class="mt-3 text-lg">A simple, effective process to elevate your English.</p>
+                </div>
+                <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <!-- Dashed line for desktop -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-px -translate-y-12">
+                        <svg width="100%" height="2">
+                            <line x1="0" y1="1" x2="100%" y2="1" stroke-width="2" stroke="var(--border-color)" stroke-dasharray="8 8"/>
+                        </svg>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="relative scroll-animate">
+                        <div class="flex justify-center mb-5">
+                            <div class="bg-indigo-100 dark:bg-primary-light p-5 rounded-full ring-8 ring-white dark:ring-slate-900">
+                                <i data-lucide="user-round-search" class="text-indigo-600 dark:text-white w-10 h-10"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">1. Free Consultation</h4>
+                        <p>We start with a free 15-minute call to discuss your goals, assess your current level, and see if we're a good fit.</p>
+                    </div>
+                     <!-- Step 2 -->
+                    <div class="relative scroll-animate" style="transition-delay: 150ms;">
+                        <div class="flex justify-center mb-5">
+                            <div class="bg-indigo-100 dark:bg-primary-light p-5 rounded-full ring-8 ring-white dark:ring-slate-900">
+                                <i data-lucide="clipboard-list" class="text-indigo-600 dark:text-white w-10 h-10"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">2. Personalized Plan</h4>
+                        <p>Based on our chat, I'll create a custom learning plan tailored specifically to your needs, whether for work, study, or daily life.</p>
+                    </div>
+                     <!-- Step 3 -->
+                    <div class="relative scroll-animate" style="transition-delay: 300ms;">
+                        <div class="flex justify-center mb-5">
+                            <div class="bg-indigo-100 dark:bg-primary-light p-5 rounded-full ring-8 ring-white dark:ring-slate-900">
+                                <i data-lucide="message-square-plus" class="text-indigo-600 dark:text-white w-10 h-10"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">3. Interactive Sessions</h4>
+                        <p>We'll have live, one-on-one or small group sessions focused on active speaking, practical exercises, and instant feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-24" style="background-color: var(--bg-primary);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">The Elevate.e Advantage</h3>
+                    <p class="mt-3 text-lg">A learning experience designed for your success.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="p-8 rounded-xl text-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <div class="flex justify-center mb-5">
+                            <div class="bg-indigo-100 dark:bg-primary-light p-4 rounded-full">
+                                <i data-lucide="award" class="text-indigo-600 dark:text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Expert UK Coach</h4>
+                        <p>Learn authentic pronunciation and modern, everyday phrases directly from a UK-based native-level speaker.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="p-8 rounded-xl text-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color); transition-delay: 100ms;">
+                        <div class="flex justify-center mb-5">
+                             <div class="bg-indigo-100 dark:bg-primary-light p-4 rounded-full">
+                                <i data-lucide="message-circle" class="text-indigo-600 dark:text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Real-Life Focus</h4>
+                        <p>Forget boring textbooks. Our lessons are based on real conversations you'll have at work, socially, and in daily life.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="p-8 rounded-xl text-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color); transition-delay: 200ms;">
+                         <div class="flex justify-center mb-5">
+                             <div class="bg-indigo-100 dark:bg-primary-light p-4 rounded-full">
+                                <i data-lucide="sparkles" class="text-indigo-600 dark:text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Confidence Building</h4>
+                        <p>Our core mission is to make you feel comfortable and confident. We provide a supportive, judgment-free space to practice.</p>
+                    </div>
+                    <!-- Feature Card 4 -->
+                    <div class="p-8 rounded-xl text-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color); transition-delay: 300ms;">
+                         <div class="flex justify-center mb-5">
+                             <div class="bg-indigo-100 dark:bg-primary-light p-4 rounded-full">
+                                <i data-lucide="target" class="text-indigo-600 dark:text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Tailored for You</h4>
+                        <p>We understand the specific pronunciation and cultural nuances for Bangladeshi learners and tailor our approach accordingly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="py-24" style="background-color: var(--bg-secondary);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">Our Core Programs</h3>
+                    <p class="mt-3 text-lg">Find the perfect course to match your English speaking goals.</p>
+                </div>
+                <div class="space-y-10">
+                    <!-- Course 1 -->
+                    <div class="p-8 rounded-xl shadow-lg flex flex-col md:flex-row gap-8 items-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <div class="md:w-1/3">
+                           <img src="https://placehold.co/600x400/6366F1/FFFFFF?text=Foundation" alt="Course Foundation" class="rounded-lg w-full">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h4 class="text-2xl font-bold text-indigo-700 dark:text-indigo-400">Confidence Foundation</h4>
+                            <p class="mt-3">Perfect for beginners. This course covers the essentials of daily conversation, correct pronunciation of common words, and building the foundational confidence to start speaking.</p>
+                            <ul class="mt-5 space-y-2">
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Basic introductions and small talk</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Asking for directions, ordering food</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Core pronunciation practice</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <!-- Course 2 -->
+                    <div class="p-8 rounded-xl shadow-lg flex flex-col md:flex-row gap-8 items-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <div class="md:w-1/3">
+                           <img src="https://placehold.co/600x400/F59E0B/FFFFFF?text=Professional" alt="Course Professional" class="rounded-lg w-full">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h4 class="text-2xl font-bold text-amber-600">Professional Fluency</h4>
+                            <p class="mt-3">For intermediate learners aiming to excel in the workplace. We focus on professional vocabulary, meeting etiquette, presentations, and clear communication with colleagues.</p>
+                            <ul class="mt-5 space-y-2">
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Participating in meetings and calls</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Writing professional emails</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Negotiation and presentation skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <!-- Course 3 -->
+                    <div class="p-8 rounded-xl shadow-lg flex flex-col md:flex-row gap-8 items-center card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <div class="md:w-1/3">
+                           <img src="https://placehold.co/600x400/8B5CF6/FFFFFF?text=Advanced" alt="Course Advanced" class="rounded-lg w-full">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h4 class="text-2xl font-bold text-violet-600">Advanced Conversation & Culture</h4>
+                            <p class="mt-3">For those who are already comfortable but want to sound more natural and understand cultural nuances. We dive into idioms, humour, and complex social topics.</p>
+                            <ul class="mt-5 space-y-2">
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Understanding British humour and slang</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Discussing current events and complex ideas</li>
+                                <li class="flex items-center"><i data-lucide="check-circle-2" class="text-indigo-500 mr-3"></i>Advanced accent refinement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24" style="background-color: var(--bg-primary);">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">What Our Students Say</h3>
+                    <p class="mt-3 text-lg">Real stories from learners just like you.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="p-8 rounded-xl shadow-sm card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <p class="italic leading-relaxed">"I always knew English, but I was too scared to speak. Sarah's classes changed everything. I recently had a full conversation with a client from London and felt so confident. Thank you!"</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://placehold.co/48x48/E2E8F0/4A5568?text=AR" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-semibold" style="color: var(--text-primary);">Anika Rahman</p>
+                                <p class="text-sm">Software Engineer, Dhaka</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="p-8 rounded-xl shadow-sm card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color); transition-delay: 100ms;">
+                        <p class="italic leading-relaxed">"The focus on real-life situations is the best part. I learned exactly what to say at the airport, in shops, and when talking to my university professors in the UK. Highly recommended."</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://placehold.co/48x48/E2E8F0/4A5568?text=FH" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-semibold" style="color: var(--text-primary);">Fahim Hasan</p>
+                                <p class="text-sm">Masters Student, Manchester</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="p-8 rounded-xl shadow-sm card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color); transition-delay: 200ms;">
+                        <p class="italic leading-relaxed">"The pronunciation practice was a game-changer. People understand me so much better now, both on video calls and in person. Sarah is a patient and encouraging teacher."</p>
+                        <div class="mt-6 flex items-center">
+                            <img src="https://placehold.co/48x48/E2E8F0/4A5568?text=SI" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-semibold" style="color: var(--text-primary);">Sadia Islam</p>
+                                <p class="text-sm">Marketing Manager, Chittagong</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24" style="background-color: var(--bg-secondary);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">Invest in Your Future</h3>
+                    <p class="mt-3 text-lg">Choose a plan that works for you. All prices in BDT.</p>
+                </div>
+                <div class="flex flex-col lg:flex-row justify-center items-center gap-8">
+                    <!-- Pricing Card 1 -->
+                    <div class="w-full max-w-sm rounded-xl shadow-lg p-8 card-hover scroll-animate" style="background-color: var(--bg-card); border: 1px solid var(--border-color);">
+                        <h4 class="text-2xl font-semibold mb-2">Group Classes</h4>
+                        <p>Learn with a small group of peers</p>
+                        <p class="text-5xl font-bold my-6">৳10,000<span class="text-lg font-normal">/month</span></p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>8 live classes per month</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Max 6 students per group</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Interactive practice sessions</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Community chat group</li>
+                        </ul>
+                        <a href="#contact" class="w-full text-center bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 font-semibold py-3 px-6 rounded-lg cta-button block hover:bg-indigo-200 dark:hover:bg-indigo-900">Choose Plan</a>
+                    </div>
+                    <!-- Pricing Card 2 (Featured) -->
+                    <div class="w-full max-w-md border-2 border-indigo-500 rounded-xl shadow-2xl p-8 relative card-hover scroll-animate" style="background-color: var(--bg-card); transition-delay: 100ms;">
+                        <div class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-indigo-500 text-white text-sm font-bold px-4 py-1 rounded-full">MOST POPULAR</div>
+                        <h4 class="text-2xl font-semibold mb-2">1-on-1 Coaching</h4>
+                        <p>Personalized lessons for maximum progress</p>
+                        <p class="text-5xl font-bold my-6">৳25,000<span class="text-lg font-normal">/month</span></p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>4 private 1-hour sessions</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Personalized curriculum</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Flexible scheduling</li>
+                            <li class="flex items-center"><i data-lucide="check" class="text-indigo-500 mr-2"></i>Direct feedback & recording</li>
+                        </ul>
+                        <a href="#contact" class="w-full text-center bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg cta-button block" style="background-color: var(--primary-color);">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24" style="background-color: var(--bg-primary);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-animate">
+                    <h3 class="text-4xl font-bold">Frequently Asked Questions</h3>
+                    <p class="mt-3 text-lg">Have questions? We've got answers.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <details class="p-6 rounded-lg scroll-animate" style="background-color: var(--bg-secondary);">
+                        <summary class="font-semibold text-lg cursor-pointer" style="color: var(--text-primary);">Who is this coaching for?</summary>
+                        <p class="mt-4">This coaching is specifically designed for Bangladeshi professionals, students, and anyone who wants to improve their real-world English speaking skills to communicate more effectively with native speakers.</p>
+                    </details>
+                    <details class="p-6 rounded-lg scroll-animate" style="background-color: var(--bg-secondary);">
+                        <summary class="font-semibold text-lg cursor-pointer" style="color: var(--text-primary);">What is the class timing?</summary>
+                        <p class="mt-4">We offer flexible scheduling, especially for one-on-one sessions. Group classes are typically held in the evenings (Bangladesh time) to accommodate working professionals. The current time in Bangladesh is Friday, October 3, 2025 at 1:32 AM.</p>
+                    </details>
+                    <details class="p-6 rounded-lg scroll-animate" style="background-color: var(--bg-secondary);">
+                        <summary class="font-semibold text-lg cursor-pointer" style="color: var(--text-primary);">Do I need to be at a certain level?</summary>
+                        <p class="mt-4">We cater to all levels, from beginners who want to build foundational confidence to advanced speakers looking to refine their accent and cultural understanding. The free consultation helps us determine the best starting point for you.</p>
+                    </details>
+                     <details class="p-6 rounded-lg scroll-animate" style="background-color: var(--bg-secondary);">
+                        <summary class="font-semibold text-lg cursor-pointer" style="color: var(--text-primary);">How do I make a payment?</summary>
+                        <p class="mt-4">Payments can be made securely online. We accept bKash, Nagad, and major bank transfers for your convenience.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-24" style="background-color: var(--bg-secondary);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 scroll-animate">
+                    <h3 class="text-4xl font-bold">Ready to Start Speaking?</h3>
+                    <p class="mt-3 text-lg">Send me a message to schedule a free 15-minute consultation!</p>
+                </div>
+                <div class="max-w-xl mx-auto p-8 rounded-xl shadow-lg scroll-animate" style="background-color: var(--bg-card);">
+                    <form>
+                        <div class="mb-5">
+                            <label for="name" class="block font-medium mb-2" style="color: var(--text-primary);">Full Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" style="border-color: var(--border-color); background-color: var(--bg-primary);" required>
+                        </div>
+                        <div class="mb-5">
+                            <label for="email" class="block font-medium mb-2" style="color: var(--text-primary);">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" style="border-color: var(--border-color); background-color: var(--bg-primary);" required>
+                        </div>
+                         <div class="mb-5">
+                            <label for="course" class="block font-medium mb-2" style="color: var(--text-primary);">Interested Course</label>
+                            <select id="course" name="course" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" style="border-color: var(--border-color); background-color: var(--bg-primary);">
+                                <option>Confidence Foundation</option>
+                                <option>Professional Fluency</option>
+                                <option>Advanced Conversation</option>
+                                <option>1-on-1 Coaching</option>
+                                <option>Not sure yet</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block font-medium mb-2" style="color: var(--text-primary);">Your Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Tell me a bit about your English learning goals..." style="border-color: var(--border-color); background-color: var(--bg-primary);"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-indigo-600 text-white font-bold py-4 px-8 rounded-lg cta-button w-full text-lg" style="background-color: var(--primary-color);">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold">Elevate.e</h3>
+            <p class="mt-4 max-w-md mx-auto text-slate-300">Helping Bangladeshis find their voice and speak English with confidence.</p>
+            <div class="flex justify-center space-x-6 mt-8">
+                <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="facebook"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="instagram"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white"><i data-lucide="youtube"></i></a>
+            </div>
+            <p class="mt-10 text-slate-500 text-sm">&copy; 2025 Elevate.e. All rights reserved. UK-Based Coaching.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // MOBILE MENU LOGIC
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
+        for (let link of mobileMenuLinks) {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+        
+        // SCROLL ANIMATION LOGIC
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const elementsToAnimate = document.querySelectorAll('.scroll-animate');
+        elementsToAnimate.forEach(el => observer.observe(el));
+
+        // 3D CUBE INTERACTION LOGIC
+        const heroSection = document.getElementById('hero-section');
+        const cube = document.getElementById('interactive-cube');
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const { width, height, left, top } = heroSection.getBoundingClientRect();
+            const mouseX = e.clientX - left;
+            const mouseY = e.clientY - top;
+
+            const xPercent = (mouseX / width) - 0.5;
+            const yPercent = (mouseY / height) - 0.5;
+            
+            const rotateIntensity = 50; // Increased from 40 for more effect
+
+            const rotateY = xPercent * rotateIntensity;
+            const rotateX = -yPercent * rotateIntensity;
+
+            cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            cube.style.transform = `rotateX(-15deg) rotateY(15deg)`; // Return to resting position
+        });
+
+    </script>
+</body>
+</html>
+
